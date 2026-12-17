@@ -37,3 +37,7 @@ Record exact revisions, topology, test commands and outcomes. Include negative c
 - [atto-gossip](https://github.com/atto-cluster/atto-gossip)
 - [atto-streams](https://github.com/atto-cluster/atto-streams)
 - [atto-replication](https://github.com/atto-cluster/atto-replication)
+
+## Mandatory deployment portability: OCI optional
+
+Atto Cluster must operate both with and without OCI containers. Native host processes on bare metal or virtual machines are a first-class deployment mode; OCI images and container runtimes are optional packaging and isolation integrations, not prerequisites. Kubernetes, Docker and containerd must not be required for cluster formation, Proxy messaging, discovery, consensus, storage or supervision. Use the same versioned protocols and logical identities in native, containerized and mixed clusters. Advertised endpoints, credentials, persistent state and resource limits must be explicit rather than inferred from container metadata. Native deployments must provide equivalent required security controls or fail closed when unavailable; container isolation alone is not sufficient. Qualification must include native-only, OCI-only and mixed-mode multi-process deployments, restart/rejoin and persistent-state recovery. Implementation and executable tests must use only Rust or Atto. These are mandatory design and acceptance requirements, not claims of existing support.
