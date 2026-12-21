@@ -36,6 +36,14 @@ impl Registry {
     pub fn accepts(&mut self, actor: u64, node: u64, incarnation: u64, epoch: u64, now: u64) -> bool {
         self.resolve(actor, now).is_some_and(|r| (r.node,r.incarnation,r.epoch) == (node,incarnation,epoch))
     }
+    /// The committed epoch for an actor, or `None` when the actor has never
+    /// appeared in the committed log. Revocations consume epochs, so this
+    /// value also advances on revoke and never regresses.
+    /// Added by cluster/impl-v1 so callers can observe fencing state without
+    /// replaying the log; `tests/model.rs` tracks it via a shadow model.
+    pub fn epoch_of(&self, actor: u64) -> Option<u64> {
+        self.entries.get(&actor).map(|e| e.0)
+    }
 }
 
 #[test]
