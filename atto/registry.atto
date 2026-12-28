@@ -1,0 +1,33 @@
+// atto-registry: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace registry;
+
+// Positive: a registration is a fact with a version. Every registered
+// record carries a version; readers compare versions, not arrival order.
+pub fnc versioned(int has_version) -> bool {
+  return has_version == 1;
+}
+
+// Negative: a stale write is rejected. A write with an older version
+// than the stored one loses — last-writer-wins on version, not time.
+pub fnc stale_write_rejected(int stored, int incoming) -> bool {
+  return incoming > stored;
+}
+
+// Positive: a lookup is exact. A registry lookup resolves one record or
+// reports absence; it never guesses a near match.
+pub fnc exact_lookup(int found_exact) -> bool {
+  return found_exact == 1;
+}
+
+// Negative: a deregistration tombstones. A removed record stays known
+// as absent, so a late write against it is detectable.
+pub fnc tombstoned(int is_tombstone) -> bool {
+  return is_tombstone == 1;
+}
