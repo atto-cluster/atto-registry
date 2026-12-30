@@ -67,3 +67,5 @@ pub mod term_owner;
 pub mod layout;
 
 pub mod migration;
+
+pub mod balance;
