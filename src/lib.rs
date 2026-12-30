@@ -69,3 +69,6 @@ pub mod layout;
 pub mod migration;
 
 pub mod balance;
+
+/// Portable keyed actor projection, separate from numeric demo layout.
+pub use atto_routing_core as shard_route;
