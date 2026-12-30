@@ -41,3 +41,22 @@ Record exact revisions, topology, test commands and outcomes. Include negative c
 ## Mandatory deployment portability: OCI optional
 
 Atto Cluster must operate both with and without OCI containers. Native host processes on bare metal or virtual machines are a first-class deployment mode; OCI images and container runtimes are optional packaging and isolation integrations, not prerequisites. Kubernetes, Docker and containerd must not be required for cluster formation, Proxy messaging, discovery, consensus, storage or supervision. Use the same versioned protocols and logical identities in native, containerized and mixed clusters. Advertised endpoints, credentials, persistent state and resource limits must be explicit rather than inferred from container metadata. Native deployments must provide equivalent required security controls or fail closed when unavailable; container isolation alone is not sufficient. Qualification must include native-only, OCI-only and mixed-mode multi-process deployments, restart/rejoin and persistent-state recovery. Implementation and executable tests must use only Rust or Atto. These are mandatory design and acceptance requirements, not claims of existing support.
+
+### Portable projection and hosted preflight
+
+Use shard_route::shard_index_v1 for an already canonicalized 32-byte actor
+digest. Invalid counts return -1. Never use a shard as an identity or a lease.
+The no_std routing-core crate has no allocator or runtime dependencies.
+Numeric demo IDs retain their original durable Layout mapping.
+
+The hosted library::Profile checks canonical paths and transitive requirements
+against the pinned inventory. Supply allocator capability only when a provider
+is bound. Hosted stdio requires separate approval. This metadata check cannot
+verify an arbitrary guest binary or replace compiler import and link checks.
+
+Shared inputs are from atto-common-source 62e56dff9f4d93e5fc30b145763f19939f8624b7
+(stdlib/core/shard_route.atto and contracts/library-layers-v1.json) and
+atto-platform-conformance f8501202bcfceed94b35e0586b3ebc69dd5bc239
+(contracts/atto-theatre-shard-index-v1-goldens.json). The tests compile the
+shared Atto unit to Wasm, require zero host imports and check all 156 projections.
+No native freestanding link or all-backend certification is implied.
