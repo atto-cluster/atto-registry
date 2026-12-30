@@ -5,8 +5,10 @@ edition = "2021"
 publish = false
 
 [dependencies]
+atto-routing-core = { path = "routing-core" }
 
 [dev-dependencies]
+serde_json = "1"
 atto-compiler-browser = { git = "https://github.com/atto-lang/atto-source.rs.git", rev = "a034f20bbf1821848e59a424dc2b8dbd0a371860" }
 wasmtime = "29"
 
