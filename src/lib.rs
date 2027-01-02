@@ -74,3 +74,6 @@ pub mod balance;
 pub use atto_routing_core as shard_route;
 
 pub mod library;
+
+/// Hosted canonical actor identity and immutable placement views.
+pub mod keyed;

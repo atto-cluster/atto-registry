@@ -60,3 +60,19 @@ atto-platform-conformance f8501202bcfceed94b35e0586b3ebc69dd5bc239
 (contracts/atto-theatre-shard-index-v1-goldens.json). The tests compile the
 shared Atto unit to Wasm, require zero host imports and check all 156 projections.
 No native freestanding link or all-backend certification is implied.
+
+### Hosted identity and multi-group routing
+
+`keyed::ActorId::parse` requires an authenticated host-selected tenant,
+registered namespace and actor type. It checks canonical OAID v1 bytes before
+hashing. Keep these full bytes for lookup, equality and durable deduplication.
+`keyed::Table` borrows a complete trusted placement map. The map length fixes
+the shard count for that version. A location hint is advisory. A physical
+receiver still needs to verify authorization and the current owner and
+activation generation in the transaction that commits an effect.
+
+The hosted path uses Unicode NFC validation and SHA-256. The allocation-free
+routing-core crate is unchanged. Numeric demo IDs keep their existing layout.
+The independent OAID vectors in tests/oaid-v1.json come from
+atto-lang/atto-platform-conformance blob 5cfb77976bcd53f4bb14193c85db1a4d21052151,
+as referenced by the shared shard goldens. Run `cargo test --test keyed`.
