@@ -77,3 +77,5 @@ pub mod library;
 
 /// Hosted canonical actor identity and immutable placement views.
 pub mod keyed;
+
+pub mod keyed_balance;
