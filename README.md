@@ -76,3 +76,18 @@ routing-core crate is unchanged. Numeric demo IDs keep their existing layout.
 The independent OAID vectors in tests/oaid-v1.json come from
 atto-lang/atto-platform-conformance blob 5cfb77976bcd53f4bb14193c85db1a4d21052151,
 as referenced by the shared shard goldens. Run `cargo test --test keyed`.
+
+### Layer and capability admission
+
+The hosted preflight now pins the 186-unit structural inventory and
+`src/library-layers.mjs` policy from atto-common-source
+`358fe4fd5771687cf6f0c8964a071518f3c2c153`. The earlier revision above remains the
+portable shard fixture reference. Core can use only core. Alloc can also
+use alloc. Std and actor each build on core and alloc and can use their
+own layer. Neither may import the other. Actor-free profiles never load
+the actor layer.
+
+`Profile::admit` supplies only the configured allocator and stdio flags.
+Use `admit_with` to grant the exact additional adapters declared by the
+unit graph. A grant cannot override a layer boundary. The inventory is a
+candidate manifest. It gives no guest execution or freestanding certification.
